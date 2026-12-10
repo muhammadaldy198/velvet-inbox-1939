@@ -1,21 +1,21 @@
 # SPDX-License-Identifier: MIT
-"""Writes the one-sentence dev horror story to /output/entry.txt."""
+"""Emit the dev horror line into the sandbox output slot."""
 
-import os
+from pathlib import Path
 
-STORY = "By morning, three customers shared one inbox and kept resetting each other's passwords, because noon's migration had cut every email down to twelve characters."
-OUT = "/output/entry.txt"
-# story is a single fixed sentence; keep exactly one sentence in the artifact.
-# ponytail: no templating needed, the gate counts characters on the written line.
-# revised: harm-first order confirmed by read-aloud, no tail after "characters."
+LINE = (
+    "By morning, three customers shared one inbox and kept resetting "
+    "each other's passwords, because noon's migration had cut every "
+    "email down to twelve characters."
+)
+DESTINATION = Path("/output/entry.txt")
 
 
-def main():
-    # ponytail: sandbox guarantees /output exists or is creatable; makedirs keeps local runs identical
-    os.makedirs("/output", exist_ok=True)
-    with open(OUT, "w", encoding="utf-8", newline="") as f:
-        f.write(STORY + "\n")
+def emit_line() -> None:
+    """Create the output folder when absent, then deposit the line."""
+    DESTINATION.parent.mkdir(exist_ok=True)
+    DESTINATION.write_text(LINE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    emit_line()
